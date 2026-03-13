@@ -36,7 +36,7 @@ FORGE analyzes your codebase using AST parsing and machine learning to reveal hi
 ### 1. Clone & Setup
 
 ```bash
-git clone https://github.com/abhijeetw035/FORGE.git
+git clone https://github.com/iamsafal10/Code_Analysis_Platform.git
 cd FORGE
 cp .env.example .env
 ```
