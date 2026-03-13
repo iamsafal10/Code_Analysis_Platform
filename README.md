@@ -23,6 +23,7 @@ FORGE analyzes your codebase using AST parsing and machine learning to reveal hi
 - ⚡ **Incremental Indexing** — Only new commits are scanned; a `last_indexed_sha` checkpoint avoids re-walking the full history
 - 🛡️ **At-Least-Once Task Delivery** — Redis Streams with consumer groups; crashed workers are auto-recovered via `XAUTOCLAIM`
 - 🔐 **Private Repository Support** — GitHub token authentication
+
 ---
 
 ## 🚀 Quick Start
@@ -65,6 +66,7 @@ docker-compose up -d
 ```
 
 Services will start:
+
 - 🌐 **Dashboard**: http://localhost:3000
 - 🔌 **API**: http://localhost:8000
 - 📊 **API Docs**: http://localhost:8000/docs
@@ -116,17 +118,17 @@ Four production-quality improvements were made to address real weaknesses:
 
 **Fix:** A `FileMetrics` table now stores 9 features per file. The Isolation Forest is retrained on every prediction request using all 9 axes:
 
-| Feature | Why it matters |
-|---------|---------------|
-| `churn` | Raw modification count |
-| `complexity` | Cyclomatic complexity |
-| `author_count` | Bus-factor risk |
-| `lines_added` | Growth indicator |
-| `lines_deleted` | Instability indicator |
-| `commit_frequency` | How often the file is touched |
-| `recent_churn` | Last-30-day activity window |
+| Feature             | Why it matters                 |
+| ------------------- | ------------------------------ |
+| `churn`             | Raw modification count         |
+| `complexity`        | Cyclomatic complexity          |
+| `author_count`      | Bus-factor risk                |
+| `lines_added`       | Growth indicator               |
+| `lines_deleted`     | Instability indicator          |
+| `commit_frequency`  | How often the file is touched  |
+| `recent_churn`      | Last-30-day activity window    |
 | `ownership_entropy` | Shannon entropy across authors |
-| `dependency_count` | Import surface area |
+| `dependency_count`  | Import surface area            |
 
 Files that are statistical outliers across all 9 axes receive the highest anomaly scores.
 
@@ -250,9 +252,7 @@ GET /analytics/repositories/{id}/heatmap
 Returns top 100 files sorted by churn:
 
 ```json
-[
-  { "name": "src/parser.py", "size": 1587, "score": 142 }
-]
+[{ "name": "src/parser.py", "size": 1587, "score": 142 }]
 ```
 
 - `size` — Total lines of code
@@ -313,12 +313,12 @@ Groups all versions of each function (by `canonical_id`) across the commit histo
 
 ## 🎨 Heatmap Interpretation
 
-| Color | Risk Level | Meaning |
-|-------|------------|---------|
-| 🟢 Green | Low | Stable, infrequently modified |
-| 🟡 Yellow | Moderate | Regular updates |
-| 🟠 Orange | High | Frequent changes |
-| 🔴 Red | Critical | Constantly evolving, high complexity |
+| Color     | Risk Level | Meaning                              |
+| --------- | ---------- | ------------------------------------ |
+| 🟢 Green  | Low        | Stable, infrequently modified        |
+| 🟡 Yellow | Moderate   | Regular updates                      |
+| 🟠 Orange | High       | Frequent changes                     |
+| 🔴 Red    | Critical   | Constantly evolving, high complexity |
 
 **Box Size** = Total Lines of Code  
 **Box Color** = Modification Frequency (Churn Score)
@@ -352,17 +352,18 @@ forge/
 
 ### Database Migrations
 
-| Migration | Description |
-|-----------|-------------|
-| 001 | Initial schema (repositories, commits, functions) |
-| 002 | Auth tables |
-| 003 | `file_metrics` table (9 features) |
-| 004 | `body_hash`, `signature_hash`, `canonical_id` on functions |
-| 005 | `last_indexed_sha` on repositories |
+| Migration | Description                                                |
+| --------- | ---------------------------------------------------------- |
+| 001       | Initial schema (repositories, commits, functions)          |
+| 002       | Auth tables                                                |
+| 003       | `file_metrics` table (9 features)                          |
+| 004       | `body_hash`, `signature_hash`, `canonical_id` on functions |
+| 005       | `last_indexed_sha` on repositories                         |
 
 ### Tech Stack
 
 **Backend**
+
 - FastAPI 0.109.0
 - SQLAlchemy 2.0.25
 - scikit-learn (Isolation Forest)
@@ -370,12 +371,14 @@ forge/
 - Redis 7 (Streams)
 
 **Worker**
+
 - Tree-sitter 0.21.3
 - GitPython 3.1.41
 - Python 3.11
 - hashlib (SHA-256)
 
 **Frontend**
+
 - Next.js 14 (App Router)
 - TypeScript
 - Tailwind CSS
@@ -401,14 +404,14 @@ docker-compose logs -f api
 
 ### Environment Variables
 
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `GITHUB_TOKEN` | Personal access token for private repos | Optional* |
-| `DATABASE_URL` | PostgreSQL connection string | Yes |
-| `REDIS_URL` | Redis connection string | Yes |
-| `STORAGE_PATH` | Path for cloned repositories | Yes |
+| Variable       | Description                             | Required   |
+| -------------- | --------------------------------------- | ---------- |
+| `GITHUB_TOKEN` | Personal access token for private repos | Optional\* |
+| `DATABASE_URL` | PostgreSQL connection string            | Yes        |
+| `REDIS_URL`    | Redis connection string                 | Yes        |
+| `STORAGE_PATH` | Path for cloned repositories            | Yes        |
 
-*Required for private repositories
+\*Required for private repositories
 
 ---
 
@@ -442,6 +445,7 @@ MIT License — see LICENSE file for details
 ## �� Acknowledgments
 
 Built with:
+
 - [Tree-sitter](https://tree-sitter.github.io/) — Parsing framework
 - [FastAPI](https://fastapi.tiangolo.com/) — Modern Python API
 - [scikit-learn](https://scikit-learn.org/) — Isolation Forest
@@ -451,14 +455,6 @@ Built with:
 
 ---
 
-## 📞 Support
+**Made by Safal Tripathi**
 
-- 🐛 **Issues**: [GitHub Issues](https://github.com/abhijeetw035/FORGE/issues)
-- 📧 **Email**: abhijeetw035@gmail.com
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/abhijeetw035/FORGE/discussions)
-
----
-
-**Made with 🔥 by Abhijeet Waghmare**
-
-*"Every codebase tells a story. FORGE helps you read it."*
+_"Every codebase tells a story. FORGE helps you read it."_
